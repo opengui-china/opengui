@@ -1,0 +1,29 @@
+# opengui (og)
+
+> 无 MOC、纯 C++20、弱侵入、可嵌入的现代 GUI 框架，命名空间 `og`，核心能力对标 Qt。静态库 `og::og`，原生后端目前仅 Windows。
+
+## 必读
+
+- [AGENTS.md](AGENTS.md): 给 AI 编码助手的上下文——三条铁律、构建/测试命令、目录结构、编码规范、当前进度
+- [README.md](README.md): 功能列表、目录结构、CMake Presets 构建与测试命令、里程碑
+
+## 设计文档
+
+- [设计总览](docs/design/overview.md): 分层架构、核心抽象、三条铁律、头文件规范、测试策略、项目边界
+- [Qt 对比](docs/design/qt-comparison.md): 与 Qt 的设计/API 对比
+- [ADR-0001 Painter 后端抽象](docs/adr/0001-painter-abstraction.md): 渲染后端可替换决策
+
+## 代码入口
+
+- 公开头文件: `include/og/`（`application.hpp` `window.hpp` `widget.hpp` `render/` `widgets/` `layout/` `style/` `theme/` `platform/`）
+- 实现: `src/`（与 `include/og/` 镜像；平台代码在 `src/platform/win32/` 与 `src/platform/null/`）
+- 测试: `tests/unit/*_test.cpp`（极简框架 `tests/unit/tiny_test.hpp`）、`tests/screenshots/screenshots.cpp`
+- 示例: `examples/<name>/main.cpp`（`hello_world` `counter` `native` `calculator` `layout` `theme` `input` `widgets` `studio`）
+
+## 构建与测试
+
+```sh
+cmake --preset dev -G Ninja
+cmake --build --preset dev
+ctest --preset dev
+```
